@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Una Navidad Contigo 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(#ffe4ec,#ffb3c7);
+    font-family:'Baloo 2', cursive;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+.snow{
+    position:fixed;
+    top:-10px;
+    color:white;
+    animation:fall linear infinite;
+}
+@keyframes fall{
+    to{transform:translateY(110vh);}
+}
+
+.title{
+    margin-top:30px;
+    font-family:'Pacifico', cursive;
+    font-size:55px;
+    color:#ff2f92;
+    text-shadow:3px 3px 0 #fff,0 0 25px pink;
+}
+.subtitle{
+    font-size:22px;
+    color:#d63384;
+}
+
+.star{
+    font-size:60px;
+    color:gold;
+    animation:shine 1s infinite alternate;
+}
+@keyframes shine{
+    from{text-shadow:0 0 5px gold;}
+    to{text-shadow:0 0 25px gold;}
+}
+
+.tree{margin-top:20px;}
+.tree-row{
+    display:flex;
+    justify-content:center;
+}
+.tree-row img{
+    width:80px;
+    height:80px;
+    margin:5px;
+    border-radius:22px;
+    border:4px solid #fff;
+    box-shadow:0 0 15px pink;
+}
+
+.kitty{
+    width:220px;
+    margin-top:40px;
+    cursor:pointer;
+    animation:float 2s infinite ease-in-out;
+}
+@keyframes float{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+}
+
+.card{
+    display:none;
+    margin:60px auto;
+    max-width:600px;
+    background:#fff7fb;
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 0 35px pink;
+    animation:open 1s ease-out;
+}
+@keyframes open{
+    from{transform:scaleY(0);}
+    to{transform:scaleY(1);}
+}
+.card video, .card img{
+    width:100%;
+    border-radius:20px;
+    border:4px dashed pink;
+    margin:15px 0;
+}
+.card p{
+    font-size:21px;
+    color:#c2185b;
+}
+
+#santa{
+    display:none;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 0 20px red;
+    animation:pop 0.5s ease-out;
+}
+@keyframes pop{
+    from{transform:scale(0);}
+    to{transform:scale(1);}
+}
+
+/* 🎀 BOTÓN DE MÚSICA (AÑADIDO) */
+.music-btn{
+    margin-top:25px;
+    padding:16px 32px;
+    font-size:20px;
+    font-family:'Pacifico', cursive;
+    background:linear-gradient(135deg,#ff9acb,#ff4f9a);
+    color:white;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    box-shadow:0 0 20px pink;
+    transition:transform 0.3s, box-shadow 0.3s;
+}
+.music-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 35px hotpink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- AUDIO ORIGINAL (NO TOCADO) -->
+<audio autoplay loop>
+    <source src="Herencia De Grandes - Ya Borracho [Official Video].mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎶 AUDIO CONTROLADO POR BOTÓN (AÑADIDO) -->
+<audio id="musicaFondo" loop>
+    <source src="Herencia De Grandes - Ya Borracho [Official Video].mp3" type="audio/mpeg">
+</audio>
+
+<script>
+for(let i=0;i<60;i++){
+    let n=document.createElement("div");
+    n.className="snow";
+    n.innerHTML="❄";
+    n.style.left=Math.random()*100+"vw";
+    n.style.animationDuration=3+Math.random()*5+"s";
+    n.style.fontSize=10+Math.random()*20+"px";
+    document.body.appendChild(n);
+}
+</script>
+
+<h1 class="title">Una Navidad Contigo 🎄🎀</h1>
+<p class="subtitle">Para la niña más especial de mi vida, Sarahi 💖</p>
+
+<!-- 🎄 BOTÓN DE MÚSICA (AÑADIDO) -->
+<button class="music-btn" onclick="iniciarMusica()">
+🎄 Esta Navidad, esta canción es para ti 💖
+</button>
+
+<div class="star">⭐</div>
+
+<div class="tree">
+    <div class="tree-row"><img src="amor.jpg"></div>
+    <div class="tree-row"><img src="luz.jpg"><img src="fiesta.jpg"></div>
+    <div class="tree-row"><img src="camino.jpg"><img src="navidad.jpg"><img src="sesion.jpg"></div>
+    <div class="tree-row"><img src="juntos.jpg"><img src="compañia.jpg"><img src="estrella.jpg"><img src="beso.jpg"></div>
+</div>
+
+<h2>🎁 Toca a Hello Kitty para abrir tu cartita, amorchito. 🎀</h2>
+<img src="hello.jpg" class="kitty" onclick="abrirCarta()">
+
+<div class="card" id="carta">
+
+    <video autoplay loop muted playsinline>
+        <source src="a.mp4" type="video/mp4">
+    </video>
+
+    <p>
+    Mi reina 👑❤️,<br><br>
+Deseo que esta Navidad te envuelva con paz, con calma y con la certeza de que eres profundamente amada. Que cada luz que veas hoy te recuerde lo valiosa que eres, que cada abrazo que recibas lleve un poquito de mí y que, incluso en la distancia, sientas mi corazón cerca del tuyo.<br>
+Hoy no solo celebro la Navidad, celebro tu existencia, celebro el amor que compartimos y la bendición de caminar contigo, aun cuando el camino nos pide paciencia. Que esta noche esté llena de esperanza, de sonrisas sinceras y de la tranquilidad de saber que hay alguien que piensa en ti con amor, orgullo y gratitud.
+
+Esta Navidad no te escribo solo para decirte te amo, sino para expresarte las razones de mi amor, la forma en que te amo y la eternidad con la que he decidido hacerlo.
+Te amo porque incluso en la distancia sigues siendo mi lugar seguro. Porque aunque no pueda abrazarte hoy, me basta pensar en ti para sentir calma. Porque tu amor no se mide en kilómetros, sino en constancia, en paciencia y en la forma tan hermosa en la que eliges quedarte conmigo incluso cuando no es fácil.<br>
+
+Gracias, mi amor ❤️.
+Gracias por cada mensaje cuando el día se me hace pesado.
+Gracias por tus palabras cuando me siento cansado.
+Gracias por creer en nosotros cuando la distancia intenta hacernos dudar.
+Gracias por tu comprensión, por tu ternura y por no soltar mi mano, aun cuando solo podemos sentirnos a través de una pantalla.
+
+Esta Navidad quiero que sepas algo con absoluta certeza: mi amor por ti no es temporal, ni condicionado, ni frágil. Es un amor que sabe esperar, que entiende los procesos y que confía en el tiempo porque tiene claro el destino: tú.
+
+No te prometo que la distancia sea fácil, pero sí te prometo que nunca será más fuerte que mi compromiso contigo. Te prometo seguir eligiéndote cada día, seguir construyendo contigo incluso desde lejos y seguir cuidando este amor con hechos, no solo con palabras.<br>
+Hoy, mientras el mundo celebra, yo celebro que existas, que seas mi novia, que seas mi hogar incluso a kilómetros de distancia. Celebro que algún día esta Navidad será diferente, que nos encontraremos sin pantallas de por medio, y que todo este amor que hemos guardado sabrá exactamente dónde caer.
+
+Hasta ese día, aquí me quedo, firme, seguro y muy enamorado de ti.
+Esperándote no por obligación, sino porque eres la mujer que quiero amar hoy, mañana y cuando la distancia solo sea un recuerdo. <br><br>
+
+    ¡Feliz Navidad, amor de mi vida! 🎄❤️.<br>
+    Que la vida te abrace tan bonito como yo lo haría ahora mismo, mi corazón hermosa.
+    Gracias por ser mi regalo más grande.<br>
+    Te amo de aquí a la luna, de ida y de regreso, un millón de veces a pasitos de tortuga 🐢❤️<br><br>
+
+    Por siempre tuyo,<br>
+    Tu papasito lindo 🙈❤️.<br>
+    </p>
+
+    <img src="arbol.jpg">
+</div>
+
+<div id="santa">
+    <h3>🎅 Feliz Navidad, Sarahi ❤️.</h3>
+</div>
+
+<audio id="audioSanta">
+    <source src="santa.wav" type="audio/mpeg">
+</audio>
+
+<script>
+function abrirCarta(){
+    document.getElementById("carta").style.display="block";
+    document.getElementById("santa").style.display="block";
+    document.getElementById("audioSanta").play();
+}
+
+/* 🎶 FUNCIÓN DEL BOTÓN (AÑADIDA) */
+function iniciarMusica(){
+    document.getElementById("musicaFondo").play();
+}
+</script>
+
+</body>
+</html>
